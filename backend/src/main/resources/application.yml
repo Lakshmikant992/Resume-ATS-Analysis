@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: ats-resume-analyzer
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ats_db
+    username: postgres
+    password: your_password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  web:
+    cors:
+      allowed-origins: http://localhost:3000, http://localhost:3001
+      allowed-methods: GET, POST, PUT, DELETE, OPTIONS
+      allowed-headers: "*"
+      allow-credentials: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    root: INFO
+    com.ats: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+app:
+  file:
+    upload-dir: uploads/
+    max-size: 10485760
+  ats:
+    skills-weight: 0.40
+    experience-weight: 0.20
+    projects-weight: 0.15
+    education-weight: 0.10
+    keywords-weight: 0.10
+    formatting-weight: 0.05
